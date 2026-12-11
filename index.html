@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fullstack Developer | Портфолио</title>
+    <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- 3D CANVAS -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- HEADER -->
+    <header id="site-header">
+        <div class="logo">&lt;dev /&gt;</div>
+        <nav>
+            <ul id="nav-list">
+                <li><a href="#about" data-i18n="nav_about">Обо мне</a></li>
+                <li><a href="#skills" data-i18n="nav_skills">Навыки</a></li>
+                <li><a href="#works" data-i18n="nav_works">Работы</a></li>
+                <li><a href="#diplomas" data-i18n="nav_diplomas">Дипломы</a></li>
+                <li><a href="#experience" data-i18n="nav_experience">Опыт</a></li>
+                <li><a href="#contact" data-i18n="nav_contact">Контакты</a></li>
+            </ul>
+        </nav>
+        <button class="burger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="#about" data-i18n="nav_about">Обо мне</a></li>
+            <li><a href="#skills" data-i18n="nav_skills">Навыки</a></li>
+            <li><a href="#works" data-i18n="nav_works">Работы</a></li>
+            <li><a href="#diplomas" data-i18n="nav_diplomas">Дипломы</a></li>
+            <li><a href="#experience" data-i18n="nav_experience">Опыт</a></li>
+            <li><a href="#contact" data-i18n="nav_contact">Контакты</a></li>
+        </ul>
+    </div>
+    <div class="mobile-menu-backdrop" id="mobileMenuBackdrop"></div>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero-inner">
+            <p class="hero-kicker" data-i18n="hero_kicker">Fullstack Developer</p>
+            <h1 data-i18n="hero_title">Создаю <em>цифровые</em> продукты</h1>
+            <p class="hero-subtitle" data-i18n="hero_subtitle">
+                От идеи до продакшена. PHP · React · Vue 3 · PostgreSQL
+            </p>
+            <div class="hero-actions">
+                <a href="#works" class="btn-primary" data-i18n="hero_cta1">Смотреть работы</a>
+                <a href="#contact" class="btn-ghost" data-i18n="hero_cta2">Связаться</a>
+            </div>
+        </div>
+        <div class="scroll-hint">
+            <span data-i18n="scroll_hint">Прокрутите вниз</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <div id="app">
+        <!-- ABOUT -->
+        <section class="section about-section" id="about">
+            <h2 class="section-title" data-i18n="about_title">Обо мне</h2>
+            <div class="about-content">
+                <div class="about-photo parallax" data-speed="0.15">
+                    <img src="img/avatar.jpg" alt="Фото разработчика"
+                         onerror="this.style.opacity=0.3; this.alt='img/avatar.jpg'">
+                </div>
+                <div class="about-text">
+                    <p class="lead" data-i18n="about_lead">
+                        Привет! Я fullstack-разработчик с математическим бэкграундом и страстью к чистой архитектуре.
+                    </p>
+                    <p data-i18n="about_p1">
+                        Более 15 лет в IT: от преподавания в университете и техникуме до коммерческой разработки веб-приложений.
+                        Совмещаю инженерный подход с педагогическим опытом — умею объяснять сложное просто и строить команды.
+                    </p>
+                    <p data-i18n="about_p2">
+                        Специализируюсь на создании полного цикла веб-продуктов: проектирование БД, backend на PHP,
+                        современный frontend на React и Vue 3, дизайн интерфейсов. Работаю с PostgreSQL, MySQL, REST API, Ajax.
+                    </p>
+                    <p data-i18n="about_p3">
+                        Главный эксперт региональных чемпионатов «Профессионалы» в компетенциях «Веб-технологии» и «Цифровой дизайн».
+                        Эксперт-наставник итогового этапа в Санкт-Петербурге.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section class="section skills-section" id="skills">
+            <h2 class="section-title" data-i18n="skills_title">Навыки</h2>
+            <div class="skills-grid" id="skillsGrid"></div>
+        </section>
+
+        <!-- WORKS -->
+        <section class="section works-section" id="works">
+            <h2 class="section-title" data-i18n="works_title">Работы</h2>
+            <p class="section-subtitle" data-i18n="works_subtitle">Проекты, которые я реализовал</p>
+            <div class="works-grid" id="worksGrid"></div>
+        </section>
+
+        <!-- DIPLOMAS -->
+        <section class="section diplomas-section" id="diplomas">
+            <h2 class="section-title" data-i18n="diplomas_title">Дипломы и сертификаты</h2>
+            <div class="diplomas-grid" id="diplomasGrid"></div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section class="section experience-section" id="experience">
+            <h2 class="section-title" data-i18n="experience_title">Опыт и достижения</h2>
+            <div class="timeline" id="timeline"></div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="section contact-section" id="contact">
+            <h2 class="section-title" data-i18n="contact_title">Связаться со мной</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <p data-i18n="contact_lead">Открыт к интересным проектам и сотрудничеству.</p>
+                    <ul class="contact-list">
+                        <li>
+                            <span class="contact-label">Email</span>
+                            <a href="mailto:hello@example.com">hello@example.com</a>
+                        </li>
+                        <li>
+                            <span class="contact-label">Telegram</span>
+                            <a href="https://t.me/username" target="_blank">@username</a>
+                        </li>
+                        <li>
+                            <span class="contact-label">GitHub</span>
+                            <a href="https://github.com/username" target="_blank">github.com/username</a>
+                        </li>
+                        <li>
+                            <span class="contact-label">LinkedIn</span>
+                            <a href="https://linkedin.com/in/username" target="_blank">linkedin.com/in/username</a>
+                        </li>
+                    </ul>
+                </div>
+                <form class="contact-form" id="contactForm" @submit.prevent>
+                    <div class="form-group">
+                        <label for="name" data-i18n="form_name">Имя</label>
+                        <input type="text" id="name" v-model="form.name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email" data-i18n="form_email">Email</label>
+                        <input type="email" id="email" v-model="form.email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message" data-i18n="form_message">Сообщение</label>
+                        <textarea id="message" v-model="form.message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" @click="submitForm" :disabled="sending">
+                        {{ sending ? t.form_sending : t.form_submit }}
+                    </button>
+                    <p v-if="sent" class="form-success">{{ t.form_success }}</p>
+                </form>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <div class="footer-logo">&lt;dev /&gt;</div>
+            <p data-i18n="footer_copy">&copy; 2026. Все права защищены.</p>
+            <p class="footer-extra" data-i18n="footer_extra">Создано с любовью к коду и дизайну.</p>
+        </footer>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+        <img src="" alt="" class="lightbox-img" id="lightboxImg">
+    </div>
+
+    <!-- VUE 3 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <!-- THREE.JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script src="js/scene.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
